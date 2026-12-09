@@ -56,16 +56,41 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T16:12:12.553Z  
+**Submitted:** 2026-12-09T16:12:35.241Z  
 
 ```c_cpp
-#include <bits/stdc++.h>
+
+#include <iostream>
+#include <algorithm>
 using namespace std;
 
 int main() {
-	// your code goes here
+    int t;
+    cin >> t;
 
+    while (t--) {
+        int n;
+        cin >> n;
+
+        int a[100];
+        int mini = 101;
+
+        for (int i = 0; i < n; i++) {
+            cin >> a[i];
+
+            if (a[i] < mini) {
+                mini = a[i];
+            }
+        }
+
+        int ans = (2 * n - 1) * mini;
+
+        cout << ans << endl;
+    }
+
+    return 0;
 }
+
 
 ```
 
