@@ -1,7 +1,21 @@
-#include <bits/stdc++.h>
+
+#include <iostream>
 using namespace std;
 
 int main() {
-	// your code goes here
+    int G, R, T;
+    cin >> G >> R >> T;
 
+    int cycle = G + R;
+    int rem = T % cycle;
+
+    if (rem < G) {
+        cout << "GREEN";
+    }
+    else {
+        cout << "RED";
+    }
+
+    return 0;
 }
+
