@@ -58,15 +58,69 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T16:14:15.835Z  
+**Submitted:** 2026-12-09T16:15:00.295Z  
 
 ```c_cpp
+
 #include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-	// your code goes here
+#define ll long long
+const ll MOD = 998244353;
 
+void solve() {
+    int n;
+    cin >> n;
+
+    vector<int> a(n);
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    vector<int> diff(n + 1, 0);
+    stack<int> st;
+
+    for (int j = 0; j < n; j++) {
+
+        while (!st.empty() && a[st.top()] < a[j]) {
+            st.pop();
+        }
+
+        int prev = -1;
+
+        if (!st.empty()) {
+            prev = st.top();
+        }
+
+        diff[prev + 1]++;
+        diff[j + 1]--;
+
+        st.push(j);
+    }
+
+    ll ans = 1;
+    int cnt = 0;
+
+    for (int i = 0; i < n; i++) {
+        cnt += diff[i];
+        ans = (ans * cnt) % MOD;
+    }
+
+    cout << ans << '\n';
+}
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    int t;
+    cin >> t;
+
+    while (t--) {
+        solve();
+    }
+
+    return 0;
 }
 
 ```
