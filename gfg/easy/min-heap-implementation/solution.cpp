@@ -29,7 +29,10 @@ public:
 
     void push(int x) {
         A.push_back(x);
+
         int i = A.size()-1;
+
+        // Heapify upwards
         while(i > 0)
         {
             int parent = (i-1)/2;
