@@ -52,7 +52,7 @@ size(): return no of elements in the heap
 **Language:** C++  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-10T09:06:55.199Z  
+**Submitted:** 2026-12-10T09:07:11.545Z  
 
 ```cpp
 class MinHeap {
@@ -86,7 +86,10 @@ public:
 
     void push(int x) {
         A.push_back(x);
+
         int i = A.size()-1;
+
+        // Heapify upwards
         while(i > 0)
         {
             int parent = (i-1)/2;
